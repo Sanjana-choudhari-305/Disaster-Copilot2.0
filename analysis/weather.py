@@ -378,6 +378,15 @@ def bayesian_flood_prediction(rain_6h_total, wind_speed, daily_data, hist_data, 
 
         probability_pct = posterior_p * 100
 
+    reasons = [
+        f"{round(rain_6h_total, 1)} mm of rain in the last 6 hours",
+        f"wind speed {round(wind_speed, 1)} km/h",
+    ]
+    if daily_precip:
+        reasons.append(f"{round(rain_72h, 1)} mm forecast over the next 3 days")
+    if saturation_note:
+        reasons.append(saturation_note)
+
     if river_data and river_data.get("forecast"):
         past_discharge = [v for v in river_data["past"] if v is not None]
         future_discharge = [v for v in river_data["forecast"] if v is not None]
@@ -398,15 +407,6 @@ def bayesian_flood_prediction(rain_6h_total, wind_speed, daily_data, hist_data, 
                 reasons.append("Extreme river volume detected in the local basin")
 
     probability_pct = (posterior_odds / (1 + posterior_odds)) * 100
-
-    reasons = [
-        f"{round(rain_6h_total, 1)} mm of rain in the last 6 hours",
-        f"wind speed {round(wind_speed, 1)} km/h",
-    ]
-    if daily_precip:
-        reasons.append(f"{round(rain_72h, 1)} mm forecast over the next 3 days")
-    if saturation_note:
-        reasons.append(saturation_note)
 
     if probability_pct > 70:
         level, window = "HIGH", "within 6-24 hours"
