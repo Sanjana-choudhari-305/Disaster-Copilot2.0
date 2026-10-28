@@ -1,0 +1,7 @@
+2026-10-28 10:52:22,791 ERROR India regional map dependencies are unavailable.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\india_map.py", line 146, in render_india_hazard_map
+    import folium
+ModuleNotFoundError: No module named 'folium'
+2026-10-28 12:01:21,256 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.
+2026-10-28 12:33:06,138 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.

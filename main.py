@@ -13,6 +13,7 @@ from ui import (
     render_response_tab,
     render_analytics_tab,
     render_report_tab,
+    render_india_hazard_map,
 )
 
 # Initialize logging for the application
@@ -38,14 +39,16 @@ def main():
     # Initialize the global analysis state if it doesn't exist yet
     if "analysis" not in st.session_state:
         st.session_state.analysis = None
+    if "india_hazard_predictions" not in st.session_state:
+        st.session_state.india_hazard_predictions = []
 
-    # Define the 5 main tabs of the dashboard
+    # Define the main tabs of the dashboard
     (
-        tab_global, tab_pred,
+        tab_global, tab_india, tab_pred,
         tab_resp, tab_analytics, tab_report,
     ) = st.tabs(
         [
-            "🌍 Global Risk", "🌪️ Prediction", "🚑 Response",
+            "🌍 Global Risk", "🇮🇳 India Regional Hazard Map", "🌪️ Prediction", "🚑 Response",
             "📊 Analytics", "📄 Report",
         ]
     )
@@ -59,7 +62,10 @@ def main():
             render_home_tab(st.session_state.analysis, map_only=True)
             with st.expander("📍 Select a place for local analysis", expanded=False):
                 render_location_selection(show_snapshot=False)
-                
+
+    with tab_india:
+        render_india_hazard_map(st.session_state.india_hazard_predictions)
+
     with tab_pred:
         render_prediction_tab(st.session_state.analysis)
         

@@ -51,6 +51,7 @@ def test_main_routes_all_dashboard_views(monkeypatch):
         "render_danger_locations_tab", "render_home_tab",
         "render_location_selection", "render_prediction_tab",
         "render_response_tab", "render_analytics_tab", "render_report_tab",
+        "render_india_hazard_map",
     ):
         monkeypatch.setattr(
             application, name,
@@ -61,9 +62,11 @@ def test_main_routes_all_dashboard_views(monkeypatch):
 
     assert [call[0] for call in calls] == [
         "render_danger_locations_tab", "render_home_tab", "render_location_selection",
+        "render_india_hazard_map",
         "render_prediction_tab", "render_response_tab", "render_analytics_tab",
         "render_report_tab",
     ]
     assert calls[1][1] == (None,)
     assert calls[1][2] == {"map_only": True}
     assert calls[2][2] == {"show_snapshot": False}
+    assert calls[3][1] == ([],)

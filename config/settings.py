@@ -173,6 +173,44 @@ FALLBACK_LOCATIONS = {
     }
 }
 
+# Representative locations for a lightweight, nationwide forecast scan.
+# These are monitoring points, not administrative boundaries or complete district coverage.
+INDIA_RISK_SCAN_LOCATIONS = [
+    {"district": "Srinagar", "state": "Jammu and Kashmir", "lat": 34.0837, "lon": 74.7973},
+    {"district": "Jammu", "state": "Jammu and Kashmir", "lat": 32.7266, "lon": 74.8570},
+    {"district": "Shimla", "state": "Himachal Pradesh", "lat": 31.1048, "lon": 77.1734},
+    {"district": "Dehradun", "state": "Uttarakhand", "lat": 30.3165, "lon": 78.0322},
+    {"district": "Delhi", "state": "Delhi", "lat": 28.6139, "lon": 77.2090},
+    {"district": "Jaipur", "state": "Rajasthan", "lat": 26.9124, "lon": 75.7873},
+    {"district": "Lucknow", "state": "Uttar Pradesh", "lat": 26.8467, "lon": 80.9462},
+    {"district": "Varanasi", "state": "Uttar Pradesh", "lat": 25.3176, "lon": 82.9739},
+    {"district": "Patna", "state": "Bihar", "lat": 25.5941, "lon": 85.1376},
+    {"district": "Gangtok", "state": "Sikkim", "lat": 27.3389, "lon": 88.6065},
+    {"district": "Guwahati", "state": "Assam", "lat": 26.1445, "lon": 91.7362},
+    {"district": "Shillong", "state": "Meghalaya", "lat": 25.5788, "lon": 91.8933},
+    {"district": "Imphal", "state": "Manipur", "lat": 24.8170, "lon": 93.9368},
+    {"district": "Aizawl", "state": "Mizoram", "lat": 23.7271, "lon": 92.7176},
+    {"district": "Agartala", "state": "Tripura", "lat": 23.8315, "lon": 91.2868},
+    {"district": "Kohima", "state": "Nagaland", "lat": 25.6751, "lon": 94.1086},
+    {"district": "Bhopal", "state": "Madhya Pradesh", "lat": 23.2599, "lon": 77.4126},
+    {"district": "Raipur", "state": "Chhattisgarh", "lat": 21.2514, "lon": 81.6296},
+    {"district": "Kirandul", "state": "Chhattisgarh", "lat": 18.6363, "lon": 81.2583},
+    {"district": "Ahmedabad", "state": "Gujarat", "lat": 23.0225, "lon": 72.5714},
+    {"district": "Mumbai", "state": "Maharashtra", "lat": 19.0760, "lon": 72.8777},
+    {"district": "Pune", "state": "Maharashtra", "lat": 18.5204, "lon": 73.8567},
+    {"district": "Panaji", "state": "Goa", "lat": 15.4909, "lon": 73.8278},
+    {"district": "Bengaluru", "state": "Karnataka", "lat": 12.9716, "lon": 77.5946},
+    {"district": "Mysuru", "state": "Karnataka", "lat": 12.2958, "lon": 76.6394},
+    {"district": "Thiruvananthapuram", "state": "Kerala", "lat": 8.5241, "lon": 76.9366},
+    {"district": "Chennai", "state": "Tamil Nadu", "lat": 13.0827, "lon": 80.2707},
+    {"district": "Coimbatore", "state": "Tamil Nadu", "lat": 11.0168, "lon": 76.9558},
+    {"district": "Hyderabad", "state": "Telangana", "lat": 17.3850, "lon": 78.4867},
+    {"district": "Visakhapatnam", "state": "Andhra Pradesh", "lat": 17.6868, "lon": 83.2185},
+    {"district": "Bhubaneswar", "state": "Odisha", "lat": 20.2961, "lon": 85.8245},
+    {"district": "Kolkata", "state": "West Bengal", "lat": 22.5726, "lon": 88.3639},
+    {"district": "Port Blair", "state": "Andaman and Nicobar Islands", "lat": 11.6234, "lon": 92.7265},
+]
+
 # =========================================================
 #  SIMULATION ENGINE SETTINGS
 # =========================================================

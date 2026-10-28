@@ -16,6 +16,7 @@ from .tabs import (
     render_analytics_tab,
     render_report_tab,
 )
+from .india_map import render_india_hazard_map
 
 __all__ = [
     "render_danger_locations_tab",
@@ -26,4 +27,5 @@ __all__ = [
     "render_response_tab",
     "render_analytics_tab",
     "render_report_tab",
+    "render_india_hazard_map",
 ]

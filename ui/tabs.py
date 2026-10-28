@@ -46,6 +46,7 @@ from outputs.voice import (
     transcribe_location_audio, resolve_spoken_location
 )
 from utils.logger import log_error
+from ui.india_map import upsert_india_prediction
 
 
 # =========================================================
@@ -491,6 +492,9 @@ def render_location_selection(show_snapshot=True):
             st.error("The selected district could not be located. Please choose another nearby district.")
         else:
             st.session_state.analysis = result
+            st.session_state["india_hazard_predictions"] = upsert_india_prediction(
+                st.session_state.get("india_hazard_predictions", []), result
+            )
 
     if show_snapshot:
         st.markdown("---")

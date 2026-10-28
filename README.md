@@ -25,6 +25,7 @@ It is intended as an informational prototype for developers, students, and peopl
 ## Features
 
 - **Global risk views:** a map shaded using earthquake magnitudes reported in the previous 24 hours, plus GDACS flood, earthquake, and volcano alert markers and a list of global danger locations.
+- **India Regional Hazard Map:** a dedicated India-focused map with a cached forecast scan of representative Indian cities/districts, calibrated red/orange/green risk circles with visible district labels, an on-map district search, elevated active GDACS alert zones, searchable place analysis, hazard probability badges, and advisory popups. Select a scanned MEDIUM/HIGH location to run its full local prediction. New India analyses are added to the session map, and repeat analyses of the same locality update its marker.
 - **Local assessment:** select a continent, country, state/region, and district/locality, then resolve the selected place to coordinates and analyze it.
 - **Seven hazard assessments:** flood, landslide, storm/cyclone, heatwave, drought, earthquake activity, and volcano activity. Results include a level, probability-like score, confidence value, reasons, expected window, and suggested actions.
 - **Response overview:** when the emergency-response condition is met, show mapped OpenStreetMap resources where available, modeled resource entries and capacity figures, and route links.
@@ -42,7 +43,8 @@ The code contains no trained machine-learning model, training pipeline, database
 | --- | --- |
 | Python | Application, analysis, resource processing, report generation, and tests. |
 | Streamlit | Browser-based dashboard, tabs, session state, widgets, caching, and audio input. |
-| pandas and pydeck | Preparing map points and rendering interactive map layers. |
+| pandas and pydeck | Preparing global/resource map points and rendering interactive map layers. |
+| folium and streamlit-folium | Rendering the India-specific interactive map, markers, circles, and popups. |
 | Matplotlib | Analytics charts and map images embedded in reports. |
 | ReportLab | Creating downloadable PDF reports. |
 | gTTS | Synthesizing translated briefing audio as MP3. |
@@ -130,6 +132,7 @@ The global map has a separate feed path: it loads country geometry, aggregates t
 │   └── test_resources.py  # Resource normalization, estimates, and routing tests
 ├── ui/
 │   ├── components.py      # Reusable risk, resource, and route display components
+│   ├── india_map.py       # India-focused prediction map and session-layer helpers
 │   ├── tabs.py            # Dashboard view rendering and user workflows
 │   └── __init__.py
 ├── utils/
@@ -161,7 +164,7 @@ cd Disaster-Copilot2.0
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install streamlit requests python-dotenv pandas pydeck matplotlib reportlab gTTS SpeechRecognition pytest
+python -m pip install streamlit requests python-dotenv pandas pydeck matplotlib reportlab gTTS SpeechRecognition pytest folium streamlit-folium
 ```
 
 For macOS or Linux, activate the environment with:
@@ -224,10 +227,11 @@ Streamlit normally serves the dashboard at `http://localhost:8501`. Its startup 
 1. Open **Global Risk**. **Danger Locations** lists supported GDACS flood, earthquake, and volcano alerts. **Live Risk Map** displays earthquake-activity shading and GDACS alert markers.
 2. In **Live Risk Map**, expand **Select a place for local analysis**. Choose a continent, country, state/region, and district/locality. The state and locality lists are requested from CountriesNow, with limited in-code fallback data.
 3. Optionally record the location using **Say your district, state, and country** and select a spoken language. Voice recognition and place resolution require browser microphone permission and network access.
-4. Select **Analyze Risk**. A successful analysis populates the **Prediction**, **Response**, **Analytics**, and **Report** tabs. If the place cannot be resolved, select a different locality or check the network connection.
-5. Review each hazard’s level, model probability/confidence values, reasons, expected window, and suggested actions. Use the **Why this prediction? / Recommended actions** expanders for details.
-6. When response resources are shown, check each resource’s source badge. `Live Data` denotes a mapped OpenStreetMap location; `Estimated` denotes a generated entry. Capacity and operational metrics are modeled even for live-mapped facilities.
-7. In **Report**, download the PDF or generate and download an audio briefing in a supported language. Translation and audio generation contact external services.
+4. Select **Analyze Risk**. A successful analysis populates the **Prediction**, **Response**, **Analytics**, and **Report** tabs. For locations within India, it also adds or updates a marker on **India Regional Hazard Map** and focuses the map on the latest analyzed point. If the place cannot be resolved, select a different locality or check the network connection.
+5. On **India Regional Hazard Map**, colored points show conservative, weighted forecast evidence for representative monitored locations across India. Red requires both a scan score of at least 70 and a confirmed high hazard signal; orange requires a score of at least 40 and notable hazard evidence; otherwise the location is green. Search monitored district names in the map's search control to zoom to a labeled point and open its advisory. The scan refreshes every 30 minutes; use **Refresh India-wide risk scan** to request updated forecasts. Select a MEDIUM/HIGH result to run its full local prediction, or search for any Indian city, town, or district directly. Active GDACS alert areas are shown separately when available. Scan locations are not exhaustive district coverage, and map circles are visualization buffers, not modeled hazard footprints or official warning areas.
+6. Review each hazard’s level, model probability/confidence values, reasons, expected window, and suggested actions. Use the **Why this prediction? / Recommended actions** expanders for details.
+7. When response resources are shown, check each resource’s source badge. `Live Data` denotes a mapped OpenStreetMap location; `Estimated` denotes a generated entry. Capacity and operational metrics are modeled even for live-mapped facilities.
+8. In **Report**, download the PDF or generate and download an audio briefing in a supported language. Translation and audio generation contact external services.
 
 There is no inbound REST API to call. The dashboard itself is the user-facing interface.
 
@@ -252,7 +256,7 @@ Live facility locations are normalized from Overpass/OpenStreetMap tags. If cove
 
 The safe-path display uses Dijkstra’s algorithm, but the graph passed by `analysis/engine.py` is a small, fixed abstract graph rather than a road network. The Google Maps evacuation link uses a destination offset from the analyzed coordinates, while hospital links are generated from facility coordinates and the analyzed location. These are not validated evacuation routes, do not model road closures or terrain, and must not be treated as operational routing advice.
 
-The global country shading aggregates earthquake magnitudes based on the country name parsed from each event’s place string. It is a visualization of that feed, not a comprehensive country-level disaster risk index. GDACS markers shown by the app are restricted to flood, earthquake, and volcano events.
+The global country shading aggregates earthquake magnitudes based on the country name parsed from each event's place string. It is a visualization of that feed, not a comprehensive country-level disaster risk index. The separate India regional map runs existing hazard scorers against a cached batch forecast for representative monitoring cities, then applies a conservative weighted-evidence score and requires confirmed high evidence before coloring a point red. The map thresholds and weights are display heuristics, not empirically calibrated forecasts. Representative points do not cover every district, and their circles are display buffers, not forecasts of affected areas. User-run predictions are held in Streamlit session state. GDACS markers shown by the global map are restricted to flood, earthquake, and volcano events.
 
 ## Testing
 
