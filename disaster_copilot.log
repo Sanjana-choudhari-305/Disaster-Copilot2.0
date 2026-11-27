@@ -5,3 +5,391 @@ Traceback (most recent call last):
 ModuleNotFoundError: No module named 'folium'
 2026-10-28 12:01:21,256 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.
 2026-10-28 12:33:06,138 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.
+2026-10-29 10:09:50,099 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.
+2026-10-29 10:19:15,656 ERROR Voice location recognition failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 390, in render_location_selection
+    transcript = transcribe_location_audio(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\voice.py", line 86, in transcribe_location_audio
+    raise RuntimeError("SpeechRecognition is not installed")
+RuntimeError: SpeechRecognition is not installed
+2026-10-29 10:19:24,122 ERROR Voice location recognition failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 390, in render_location_selection
+    transcript = transcribe_location_audio(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\voice.py", line 86, in transcribe_location_audio
+    raise RuntimeError("SpeechRecognition is not installed")
+RuntimeError: SpeechRecognition is not installed
+2026-10-29 10:19:37,782 ERROR Voice location recognition failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 390, in render_location_selection
+    transcript = transcribe_location_audio(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\voice.py", line 86, in transcribe_location_audio
+    raise RuntimeError("SpeechRecognition is not installed")
+RuntimeError: SpeechRecognition is not installed
+2026-10-29 10:19:50,708 ERROR Voice location recognition failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 390, in render_location_selection
+    transcript = transcribe_location_audio(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\voice.py", line 86, in transcribe_location_audio
+    raise RuntimeError("SpeechRecognition is not installed")
+RuntimeError: SpeechRecognition is not installed
+2026-10-29 10:20:09,077 ERROR Voice location recognition failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 390, in render_location_selection
+    transcript = transcribe_location_audio(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\voice.py", line 86, in transcribe_location_audio
+    raise RuntimeError("SpeechRecognition is not installed")
+RuntimeError: SpeechRecognition is not installed
+2026-10-29 10:41:16,562 ERROR India risk scan could not score a monitoring location.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\india_map.py", line 108, in get_india_risk_scan
+    results.append(_score_scan_location(location, forecast, earthquakes, volcanoes))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\ui\india_map.py", line 138, in _score_scan_location
+    flood_detail = _select_dynamic_model(flood_candidates)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in _select_dynamic_model
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in <lambda>
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                                                           ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-10-29 10:41:30,884 ERROR India map location analysis failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\india_map.py", line 421, in _analyze_searched_place
+    result = run_analysis(district, state=state, country="India")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 201, in run_analysis
+    flood_detail = _select_dynamic_model([
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in _select_dynamic_model
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in <lambda>
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                                                           ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-10-29 10:41:40,606 ERROR India map location analysis failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\india_map.py", line 421, in _analyze_searched_place
+    result = run_analysis(district, state=state, country="India")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 201, in run_analysis
+    flood_detail = _select_dynamic_model([
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in _select_dynamic_model
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in <lambda>
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                                                           ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-10-29 10:41:56,527 ERROR Something went wrong while analyzing this location.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 486, in render_location_selection
+    result = run_analysis(district, state, country)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 201, in run_analysis
+    flood_detail = _select_dynamic_model([
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in _select_dynamic_model
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in <lambda>
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                                                           ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-10-29 10:42:49,067 ERROR India map location analysis failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\india_map.py", line 421, in _analyze_searched_place
+    result = run_analysis(district, state=state, country="India")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 201, in run_analysis
+    flood_detail = _select_dynamic_model([
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in _select_dynamic_model
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in <lambda>
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                                                           ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-10-29 10:43:09,098 ERROR Something went wrong while analyzing this location.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 486, in render_location_selection
+    result = run_analysis(district, state, country)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 201, in run_analysis
+    flood_detail = _select_dynamic_model([
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in _select_dynamic_model
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in <lambda>
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                                                           ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-10-29 10:44:21,624 ERROR Something went wrong while analyzing this location.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 486, in render_location_selection
+    result = run_analysis(district, state, country)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 201, in run_analysis
+    flood_detail = _select_dynamic_model([
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in _select_dynamic_model
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in <lambda>
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                                                           ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-10-29 10:45:55,796 ERROR Something went wrong while analyzing this location.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 486, in render_location_selection
+    result = run_analysis(district, state, country)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 201, in run_analysis
+    flood_detail = _select_dynamic_model([
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in _select_dynamic_model
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\engine.py", line 111, in <lambda>
+    best_name, best_detail = max(candidates, key=lambda c: c[1]["confidence_pct"])
+                                                           ~~~~^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-10-30 15:26:40,303 ERROR Could not load the GDACS global danger feed.
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.gdacs.org', port=443): Failed to resolve 'www.gdacs.org' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.gdacs.org', port=443): Max retries exceeded with url: /contentdata/xml/gdacsAPP_Home.geojson (Caused by NameResolutionError("HTTPSConnection(host='www.gdacs.org', port=443): Failed to resolve 'www.gdacs.org' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\analysis\seismic.py", line 115, in get_cached_global_danger_feed
+    return get_global_danger_locations(), None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\runtime\caching\cache_utils.py", line 757, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\runtime\caching\cache_utils.py", line 813, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\runtime\caching\cache_utils.py", line 875, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\analysis\seismic.py", line 44, in get_global_danger_locations
+    response = requests.get(
+               ^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.gdacs.org', port=443): Max retries exceeded with url: /contentdata/xml/gdacsAPP_Home.geojson (Caused by NameResolutionError("HTTPSConnection(host='www.gdacs.org', port=443): Failed to resolve 'www.gdacs.org' ([Errno 11001] getaddrinfo failed)"))
+2026-10-30 15:26:40,727 ERROR Could not load the live world risk map.
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1303, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1349, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1298, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1058, in _send_output
+    self.send(msg)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 996, in send
+    self.connect()
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1468, in connect
+    super().connect()
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 962, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 827, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 184, in render_home_tab
+    world_map = load_world_map()
+                ^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\runtime\caching\cache_utils.py", line 757, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\runtime\caching\cache_utils.py", line 813, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\streamlit\runtime\caching\cache_utils.py", line 875, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\utils\geo.py", line 33, in load_world_map
+    with urllib.request.urlopen(WORLD_GEO_JSON_URL) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-10-30 15:26:41,987 ERROR India risk scan forecast request failed.
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.open-meteo.com', port=443): Failed to resolve 'api.open-meteo.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Max retries exceeded with url: /v1/forecast?latitude=34.0837%2C32.7266%2C31.1048%2C30.3165%2C28.6139%2C26.9124%2C26.8467%2C25.3176%2C25.5941%2C27.3389%2C26.1445%2C25.5788%2C24.817%2C23.7271%2C23.8315%2C25.6751%2C23.2599%2C21.2514%2C18.6363%2C23.0225%2C19.076%2C18.5204%2C15.4909%2C12.9716%2C12.2958%2C8.5241%2C13.0827%2C11.0168%2C17.385%2C17.6868%2C20.2961%2C22.5726%2C11.6234&longitude=74.7973%2C74.857%2C77.1734%2C78.0322%2C77.209%2C75.7873%2C80.9462%2C82.9739%2C85.1376%2C88.6065%2C91.7362%2C91.8933%2C93.9368%2C92.7176%2C91.2868%2C94.1086%2C77.4126%2C81.6296%2C81.2583%2C72.5714%2C72.8777%2C73.8567%2C73.8278%2C77.5946%2C76.6394%2C76.9366%2C80.2707%2C76.9558%2C78.4867%2C83.2185%2C85.8245%2C88.3639%2C92.7265&current_weather=true&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m%2Csurface_pressure&daily=precipitation_sum%2Cprecipitation_probability_max%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cwindspeed_10m_max&forecast_days=7&timezone=Asia%2FKolkata (Caused by NameResolutionError("HTTPSConnection(host='api.open-meteo.com', port=443): Failed to resolve 'api.open-meteo.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\india_map.py", line 82, in get_india_risk_scan
+    response = requests.get(OPEN_METEO_FORECAST_URL, params=params, timeout=20)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Max retries exceeded with url: /v1/forecast?latitude=34.0837%2C32.7266%2C31.1048%2C30.3165%2C28.6139%2C26.9124%2C26.8467%2C25.3176%2C25.5941%2C27.3389%2C26.1445%2C25.5788%2C24.817%2C23.7271%2C23.8315%2C25.6751%2C23.2599%2C21.2514%2C18.6363%2C23.0225%2C19.076%2C18.5204%2C15.4909%2C12.9716%2C12.2958%2C8.5241%2C13.0827%2C11.0168%2C17.385%2C17.6868%2C20.2961%2C22.5726%2C11.6234&longitude=74.7973%2C74.857%2C77.1734%2C78.0322%2C77.209%2C75.7873%2C80.9462%2C82.9739%2C85.1376%2C88.6065%2C91.7362%2C91.8933%2C93.9368%2C92.7176%2C91.2868%2C94.1086%2C77.4126%2C81.6296%2C81.2583%2C72.5714%2C72.8777%2C73.8567%2C73.8278%2C77.5946%2C76.6394%2C76.9366%2C80.2707%2C76.9558%2C78.4867%2C83.2185%2C85.8245%2C88.3639%2C92.7265&current_weather=true&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m%2Csurface_pressure&daily=precipitation_sum%2Cprecipitation_probability_max%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cwindspeed_10m_max&forecast_days=7&timezone=Asia%2FKolkata (Caused by NameResolutionError("HTTPSConnection(host='api.open-meteo.com', port=443): Failed to resolve 'api.open-meteo.com' ([Errno 11001] getaddrinfo failed)"))
+2026-10-30 15:33:53,961 ERROR Voice location recognition failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 391, in render_location_selection
+    transcript = transcribe_location_audio(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\voice.py", line 86, in transcribe_location_audio
+    raise RuntimeError("SpeechRecognition is not installed")
+RuntimeError: SpeechRecognition is not installed
+2026-10-30 15:34:19,280 ERROR Voice location recognition failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 391, in render_location_selection
+    transcript = transcribe_location_audio(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\voice.py", line 86, in transcribe_location_audio
+    raise RuntimeError("SpeechRecognition is not installed")
+RuntimeError: SpeechRecognition is not installed
+2026-10-30 15:35:37,597 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.
+2026-11-14 10:52:47,446 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.

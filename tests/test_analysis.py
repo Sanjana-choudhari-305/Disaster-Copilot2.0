@@ -206,6 +206,21 @@ def test_dynamic_model_selects_highest_confidence_and_copies_result():
     assert "selected_model" not in _hazard("MEDIUM", 50, 80)
 
 
+def test_response_hazards_include_all_high_risks_and_medium_flood_or_earthquake():
+    hazard_names = ("flood", "landslide", "cyclone", "heatwave", "drought", "earthquake", "volcano")
+    for name in hazard_names:
+        hazard_details = {hazard_name: _hazard() for hazard_name in hazard_names}
+        hazard_details[name] = _hazard("HIGH")
+        assert set(engine.get_response_hazards(hazard_details)) == {name}
+
+    hazard_details = {name: _hazard() for name in hazard_names}
+    hazard_details["flood"] = _hazard("MEDIUM")
+    hazard_details["earthquake"] = _hazard("MEDIUM")
+    hazard_details["cyclone"] = _hazard("MEDIUM")
+
+    assert set(engine.get_response_hazards(hazard_details)) == {"flood", "earthquake"}
+
+
 def test_run_analysis_returns_none_for_unresolved_place(monkeypatch):
     monkeypatch.setattr(engine, "get_coordinates", lambda *args: (None, None, None, None, None))
 
@@ -253,5 +268,8 @@ def test_run_analysis_returns_consistent_result_without_live_requests(monkeypatc
     assert len(result["rain_24h"]) == len(result["temp_24h"]) == 24
     assert result["overall_risk"] == "LOW"
     assert result["mas_active"] is False
+    assert result["response_hazards"] == {}
     assert result["hospitals"] == []
+    assert result["shelters"] == []
+    assert result["food_places"] == []
     assert "Mysuru, Karnataka, India" in result["report_text"]

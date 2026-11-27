@@ -281,34 +281,79 @@ def predict_heatwave(current_weather, daily, zone):
     confidence = 65 + (15 if daily_max else 0)
     return hazard_result(level, score * 1.2, confidence, reasons, window, actions)
 
+# def predict_drought(daily, historical):
+#     daily_precip = [v for v in (daily or {}).get("precipitation_sum", []) if v is not None]
+#     rain_7d_forecast = sum(daily_precip[:7])
+#     dry_days_forecast = sum(1 for v in daily_precip[:7] if v < 1)
+
+#     reasons = []
+#     if daily_precip:
+#         reasons.append(f"only {round(rain_7d_forecast, 1)} mm forecast over the next 7 days")
+#     if historical and historical.get("total_30d_mm") is not None:
+#         reasons.append(f"{historical['total_30d_mm']} mm fell over the past 30 days")
+
+#     # A dry seven-day forecast is a short-term signal, not proof of drought.
+#     # Drought escalation requires a dry 30-day baseline as corroboration.
+#     forecast_pressure = 0
+#     if daily_precip:
+#         forecast_pressure += max(0, 10 - rain_7d_forecast) * 3
+#         forecast_pressure += dry_days_forecast * 5
+#     forecast_pressure = min(100, forecast_pressure)
+
+#     historical_total = historical.get("total_30d_mm") if historical else None
+#     if historical_total is None:
+#         # Without a baseline, cap the result at LOW regardless of a dry week.
+#         score = min(30, forecast_pressure * 0.45)
+#         if daily_precip:
+#             reasons.append("30-day rainfall baseline unavailable; drought escalation is capped at low")
+#     else:
+#         rainfall_deficit = max(0, min(100, ((60 - historical_total) / 60) * 100))
+#         score = forecast_pressure * 0.35 + rainfall_deficit * 0.65
+#         if historical_total < 20:
+#             reasons.append("30-day rainfall total is critically below the drought baseline")
+#         elif historical_total < 50:
+#             reasons.append("30-day rainfall total is below the drought baseline")
+#         else:
+#             reasons.append("recent 30-day rainfall does not indicate established drought")
+
+#     if historical_total is not None and score >= 70:
+#         level, window = "HIGH", "developing over the coming 1-2 weeks"
+#     elif historical_total is not None and score >= 45:
+#         level, window = "MEDIUM", "developing over the coming 2-4 weeks"
+#     elif score >= 15:
+#         level, window = "LOW", "early signs only"
+#     else:
+#         level, window = "NONE", "not indicated at this time"
+#         reasons = ["Recent and forecast rainfall are within a normal range"]
+
+#     actions = {
+#         "HIGH": ["Implement water conservation measures now", "Prioritize water use for drinking and essential needs", "Coordinate with local agriculture/water authorities"],
+#         "MEDIUM": ["Monitor water reserves and reduce non-essential use", "Watch for updated drought advisories"],
+#         "LOW": ["Stay aware of rainfall trends over the coming weeks"],
+#         "NONE": ["No action needed; continue routine monitoring"],
+#     }[level]
+
+#     confidence = 45 + (15 if daily_precip else 0) + (20 if historical_total is not None else 0)
+#     return hazard_result(level, score, confidence, reasons, window, actions)
+
 def predict_drought(daily, historical):
     daily_precip = [v for v in (daily or {}).get("precipitation_sum", []) if v is not None]
-    rain_7d_forecast = sum(daily_precip[:7])
+    rain_7d_forecast = sum(daily_precip[:7]) if daily_precip else 0
     dry_days_forecast = sum(1 for v in daily_precip[:7] if v < 1)
 
     reasons = []
-    if daily_precip:
-        reasons.append(f"only {round(rain_7d_forecast, 1)} mm forecast over the next 7 days")
-    if historical and historical.get("total_30d_mm") is not None:
-        reasons.append(f"{historical['total_30d_mm']} mm fell over the past 30 days")
 
-    # A dry seven-day forecast is a short-term signal, not proof of drought.
-    # Drought escalation requires a dry 30-day baseline as corroboration.
-    forecast_pressure = 0
+    # 1. Format forecast statement accurately (don't call 74 mm "only")
     if daily_precip:
-        forecast_pressure += max(0, 10 - rain_7d_forecast) * 3
-        forecast_pressure += dry_days_forecast * 5
-    forecast_pressure = min(100, forecast_pressure)
+        if rain_7d_forecast < 15.0:
+            reasons.append(f"only {round(rain_7d_forecast, 1)} mm forecast over the next 7 days")
+        else:
+            reasons.append(f"{round(rain_7d_forecast, 1)} mm forecast over the next 7 days")
 
+    # 2. Historical baseline context
     historical_total = historical.get("total_30d_mm") if historical else None
-    if historical_total is None:
-        # Without a baseline, cap the result at LOW regardless of a dry week.
-        score = min(30, forecast_pressure * 0.45)
-        if daily_precip:
-            reasons.append("30-day rainfall baseline unavailable; drought escalation is capped at low")
-    else:
-        rainfall_deficit = max(0, min(100, ((60 - historical_total) / 60) * 100))
-        score = forecast_pressure * 0.35 + rainfall_deficit * 0.65
+    if historical_total is not None:
+        reasons.append(f"{historical_total} mm fell over the past 30 days")
         if historical_total < 20:
             reasons.append("30-day rainfall total is critically below the drought baseline")
         elif historical_total < 50:
@@ -316,6 +361,31 @@ def predict_drought(daily, historical):
         else:
             reasons.append("recent 30-day rainfall does not indicate established drought")
 
+    # 3. Short-term forecast pressure (only builds pressure if incoming forecast is genuinely dry)
+    forecast_pressure = 0
+    if daily_precip:
+        forecast_pressure += max(0, 15 - rain_7d_forecast) * 3
+        forecast_pressure += dry_days_forecast * 4
+    forecast_pressure = min(100, forecast_pressure)
+
+    # 4. Score calculation
+    if historical_total is None:
+        score = min(30, forecast_pressure * 0.45)
+        if daily_precip:
+            reasons.append("30-day rainfall baseline unavailable; drought escalation is capped at low")
+    else:
+        rainfall_deficit = max(0, min(100, ((60 - historical_total) / 60) * 100))
+        score = forecast_pressure * 0.35 + rainfall_deficit * 0.65
+
+    # -------------------------------------------------------------
+    # MUTUAL EXCLUSION / SUPPRESSION OVERRIDE
+    # If substantial rain is arriving (>= 25 mm in 7 days), drought cannot develop
+    # -------------------------------------------------------------
+    if rain_7d_forecast >= 25.0:
+        score = min(score, 10.0)  # Crush probability to negligible
+        reasons.append("drought risk suppressed due to incoming heavy precipitation")
+
+    # Determine risk level and time window
     if historical_total is not None and score >= 70:
         level, window = "HIGH", "developing over the coming 1-2 weeks"
     elif historical_total is not None and score >= 45:
@@ -323,8 +393,9 @@ def predict_drought(daily, historical):
     elif score >= 15:
         level, window = "LOW", "early signs only"
     else:
-        level, window = "NONE", "not indicated at this time"
-        reasons = ["Recent and forecast rainfall are within a normal range"]
+        level, window = "NONE", "not expected in the near term"
+        if not reasons:
+            reasons = ["Recent and forecast rainfall are within a normal range"]
 
     actions = {
         "HIGH": ["Implement water conservation measures now", "Prioritize water use for drinking and essential needs", "Coordinate with local agriculture/water authorities"],

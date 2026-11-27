@@ -65,6 +65,16 @@ def build_early_warning_alerts(hazard_details):
     return alerts
 
 
+def get_response_hazards(hazard_details):
+    """Return hazards that activate emergency response."""
+    return {
+        key: detail
+        for key, detail in hazard_details.items()
+        if detail["level"] == "HIGH"
+        or (key in ("flood", "earthquake") and detail["level"] == "MEDIUM")
+    }
+
+
 def calculate_composite_risk(hazard_details):
     """Return one score/level derived from the same seven hazard results."""
     level_score_bands = {
@@ -224,11 +234,8 @@ def run_analysis(place, state=None, country=None):
         overall_drivers, adaptive_weights,
     ) = calculate_composite_risk(hazard_details)
 
-    mas_active = (
-        flood_risk in ["HIGH", "MEDIUM"]
-        or earthquake_risk in ["HIGH", "MEDIUM"]
-        or volcano_risk == "HIGH"
-    )
+    response_hazards = get_response_hazards(hazard_details)
+    mas_active = bool(response_hazards)
 
     # ---------- Emergency response resources ----------
     severity = overall_risk
@@ -369,6 +376,7 @@ def run_analysis(place, state=None, country=None):
         "volcano_risk": volcano_risk, "volcano_prediction": volcano_prediction,
         "nearby_volcanoes": nearby_volcanoes,
         "overall_risk": overall_risk, "mas_active": mas_active,
+        "response_hazards": response_hazards,
         "flood_detail": flood_detail, "landslide_detail": landslide_detail,
         "cyclone_detail": cyclone_detail, "heatwave_detail": heatwave_detail,
         "drought_detail": drought_detail, "earthquake_detail": earthquake_detail,

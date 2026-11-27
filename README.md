@@ -19,6 +19,7 @@ It is intended as an informational prototype for developers, students, and peopl
 - [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
 - [Security and privacy](#security-and-privacy)
+- [Proposed future enhancements](#proposed-future-enhancements)
 - [Contributing](#contributing)
 - [License, acknowledgements, and contact](#license-acknowledgements-and-contact)
 
@@ -127,6 +128,7 @@ The global map has a separate feed path: it loads country geometry, aggregates t
 │   ├── conftest.py        # Shared test fixture
 │   ├── test_analysis.py   # Hazard calculations and analysis orchestration
 │   ├── test_geo.py        # Geospatial and location-resolution tests
+│   ├── test_india_map.py  # India scan, map layers, search, and session markers
 │   ├── test_main.py       # Dashboard tab routing test
 │   ├── test_outputs_ui.py # Report, voice, and UI helper tests
 │   └── test_resources.py  # Resource normalization, estimates, and routing tests
@@ -148,7 +150,7 @@ This tree omits Python caches and generated local output. Running the app can cr
 
 ## Prerequisites
 
-- Python and `pip`. The repository does not specify a required Python version. The inspection environment used Python 3.13.9, which is not a declaration that other versions are supported.
+- Python and `pip`. The repository does not specify a required Python version or compatibility matrix.
 - Internet access for geocoding, weather/seismic/disaster feeds, map/resource lookup, translation, and speech services. Some analysis inputs are best-effort, but full dashboard functionality depends on external services.
 - A modern browser for the Streamlit UI. Browser audio input requires microphone access and may require permission from the user.
 
@@ -266,7 +268,7 @@ The repository’s existing test instructions are in [TESTING.md](TESTING.md). W
 python -m pytest -q
 ```
 
-Tests cover hazard calculations, analysis orchestration, geospatial helpers, resource parsing and estimates, routing, voice/report helpers, UI formatting, and tab routing. External responses are mocked in the tests; the suite is intended to run without network access. This README does not claim the tests pass; run the command in your environment to verify.
+Tests cover hazard calculations, analysis orchestration, geospatial helpers, the India regional map and session markers, resource parsing and estimates, routing, voice/report helpers, UI formatting, and tab routing. External responses are mocked in the tests; the suite is intended to run without network access. At the time of this README update, `python -m pytest -q` passed 56 tests.
 
 ## Troubleshooting
 

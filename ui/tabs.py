@@ -14,6 +14,7 @@ from config import (
     _HOME_CSS, _PREDICTION_CSS, _RESPONSE_CSS, _ANALYTICS_CSS, _REPORT_CSS,
     AUDIO_LANGUAGES, VOICE_INPUT_LANGUAGES, CONTINENTS
 )
+from config.settings import HAZARD_DISPLAY_NAMES
 
 # You will define these in ui/components.py
 from ui.components import (
@@ -672,6 +673,16 @@ def render_response_tab(analysis):
         Capacity figures (beds, ambulances, occupancy) are always modeled — no public real-time feed exists for facility status.
     </div>
     """, unsafe_allow_html=True)
+
+    st.markdown("### Hazards triggering response")
+    for hazard, detail in analysis["response_hazards"].items():
+        label = HAZARD_DISPLAY_NAMES.get(hazard, hazard.title())
+        reasons = "; ".join(detail.get("reasons", []))
+        st.markdown(
+            f"**{escape(label)} — {escape(str(detail['level']))}**"
+            + (f"<br>{escape(reasons)}" if reasons else ""),
+            unsafe_allow_html=True,
+        )
 
     # ── Quick Stats ──
     _render_quick_stats(analysis)
