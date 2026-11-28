@@ -3,14 +3,18 @@
 import requests
 import datetime
 import concurrent.futures
+import logging
 
 from config.settings import (
     OPEN_METEO_FORECAST_URL,
     HAZARD_DISPLAY_NAMES,
     OVERPASS_TOTAL_BUDGET_S,
 )
+from db.fetch_logs import persist_api_fetch
 from utils.geo import get_coordinates
 from utils.logger import log_error
+
+logger = logging.getLogger(__name__)
 
 # Import specific predictors from our analysis modules
 from analysis.weather import (
@@ -124,6 +128,51 @@ def _select_dynamic_model(candidates):
     return chosen
 
 
+def _fetch_open_meteo_forecast(weather_url):
+    """Fetch the forecast and persist its outcome without blocking analysis."""
+    requested_at = datetime.datetime.now(datetime.timezone.utc)
+    completed_at = requested_at
+    response = None
+    data = {}
+    request_error = None
+    try:
+        response = requests.get(weather_url, timeout=10)
+        data = response.json()
+    except requests.exceptions.RequestException as exc:
+        request_error = f"Request failed: {type(exc).__name__}"
+    finally:
+        completed_at = datetime.datetime.now(datetime.timezone.utc)
+
+    http_status_code = response.status_code if response is not None else None
+    fetch_status = (
+        "SUCCESS"
+        if response is not None and response.ok and request_error is None
+        else "FAILED"
+    )
+    if request_error is None and fetch_status == "FAILED":
+        request_error = f"HTTP request failed with status {http_status_code}"
+
+    try:
+        persist_api_fetch(
+            source_name="Open-Meteo",
+            endpoint_name="forecast",
+            requested_at=requested_at,
+            completed_at=completed_at,
+            status=fetch_status,
+            http_status_code=http_status_code,
+            records_received=1 if data else 0,
+            error_message=request_error,
+            raw_response=data if response is not None else None,
+        )
+    except Exception as exc:
+        logger.error(
+            "Could not persist Open-Meteo forecast fetch log (%s).",
+            type(exc).__name__,
+        )
+
+    return data
+
+
 def run_analysis(place, state=None, country=None):
     lat, lon, district, state, country = get_coordinates(place, state, country)
     if lat is None:
@@ -140,10 +189,7 @@ def run_analysis(place, state=None, country=None):
         f"temperature_2m_min,windspeed_10m_max"
         f"&forecast_days=7&timezone=auto"
     )
-    try:
-        data = requests.get(weather_url, timeout=10).json()
-    except requests.exceptions.RequestException:
-        data = {}
+    data = _fetch_open_meteo_forecast(weather_url)
 
     weather = data.get("current_weather", {})
     temperature = weather.get("temperature")

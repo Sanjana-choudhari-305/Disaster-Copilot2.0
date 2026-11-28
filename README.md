@@ -34,7 +34,7 @@ It is intended as an informational prototype for developers, students, and peopl
 - **Reports and audio:** download a generated PDF report or request a translated MP3 briefing. Voice input can resolve a spoken location when its optional speech-recognition dependency and network services are available.
 - **Cached external data:** Streamlit caches selected feed, geocoding, resource, and enrichment requests for periods defined in the source.
 
-The code contains no trained machine-learning model, training pipeline, database, account system, or inbound HTTP API. The hazard assessments are implemented as scoring rules and Bayesian-style calculations; see [Data, models, and limitations](#data-models-and-limitations).
+The code contains no trained machine-learning model, training pipeline, account system, or inbound HTTP API. A standalone PostgreSQL connection layer is available, but the dashboard workflows are not yet wired to persist application data. The hazard assessments are implemented as scoring rules and Bayesian-style calculations; see [Data, models, and limitations](#data-models-and-limitations).
 
 ## Technology and data sources
 
@@ -115,6 +115,14 @@ The global map has a separate feed path: it loads country geometry, aggregates t
 │   ├── styles.py          # CSS used by dashboard views
 │   ├── oldsettings.txt    # Legacy settings snapshot; not imported by the application
 │   └── __init__.py        # Configuration exports
+├── database/
+│   ├── schema.sql         # Existing PostgreSQL schema
+│   ├── seed.sql           # Data-source seed rows
+│   ├── update_fetch_logs.sql   # Additional fetch-log columns
+│   └── update_risk_tables.sql  # Additional risk/hazard columns and constraints
+├── db/
+│   ├── connection.py      # Lazy psycopg 3 connection and connectivity check
+│   └── __init__.py
 ├── outputs/
 │   ├── pdf_report.py      # PDF report and report map/chart generation
 │   ├── voice.py           # Speech input, narrative, translation, and audio generation
@@ -127,6 +135,7 @@ The global map has a separate feed path: it loads country geometry, aggregates t
 ├── tests/
 │   ├── conftest.py        # Shared test fixture
 │   ├── test_analysis.py   # Hazard calculations and analysis orchestration
+│   ├── test_db_connection.py # PostgreSQL connection behavior (mocked)
 │   ├── test_geo.py        # Geospatial and location-resolution tests
 │   ├── test_india_map.py  # India scan, map layers, search, and session markers
 │   ├── test_main.py       # Dashboard tab routing test
@@ -154,7 +163,7 @@ This tree omits Python caches and generated local output. Running the app can cr
 - Internet access for geocoding, weather/seismic/disaster feeds, map/resource lookup, translation, and speech services. Some analysis inputs are best-effort, but full dashboard functionality depends on external services.
 - A modern browser for the Streamlit UI. Browser audio input requires microphone access and may require permission from the user.
 
-No database server, model download, API key, or system service is set up by the repository.
+The repository does not install or start a PostgreSQL server. The existing PostgreSQL schema is in `database/`; the connection module does not create tables or rerun migrations. No model download, API key, or other system service is required by the code.
 
 ## Installation
 
@@ -166,7 +175,7 @@ cd Disaster-Copilot2.0
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install streamlit requests python-dotenv pandas pydeck matplotlib reportlab gTTS SpeechRecognition pytest folium streamlit-folium
+python -m pip install streamlit requests python-dotenv pandas pydeck matplotlib reportlab gTTS SpeechRecognition pytest folium streamlit-folium "psycopg[binary]"
 ```
 
 For macOS or Linux, activate the environment with:
@@ -175,11 +184,11 @@ For macOS or Linux, activate the environment with:
 source .venv/bin/activate
 ```
 
-The explicit install list is provided because this repository has no `requirements.txt`, `pyproject.toml`, or lock file. `SpeechRecognition` is imported optionally so the rest of the application can load without it, but the spoken-location feature requires it. There is no separate database or model initialization step.
+The explicit install list is provided because this repository has no `requirements.txt`, `pyproject.toml`, or lock file. `SpeechRecognition` is imported optionally so the rest of the application can load without it, but the spoken-location feature requires it. The psycopg binary extra installs psycopg 3 with its binary implementation; no psycopg2 package is used.
 
 ## Configuration
 
-`config/settings.py` calls `load_dotenv()` and reads the following optional environment variables. Defaults are used when variables are not set; a local `.env` file is not required. URL values are endpoint overrides, not secrets.
+`config/settings.py` calls `load_dotenv()` and reads the following optional environment variables. Defaults are used when variables are not set; a local `.env` file is not required. URL values are endpoint overrides, not secrets. The PostgreSQL connection layer also loads environment values on demand and does not connect at import time.
 
 | Variable | Default / meaning |
 | --- | --- |
@@ -202,6 +211,18 @@ The explicit install list is provided because this repository has no `requiremen
 | `MYMEMORY_TRANSLATE_URL` | MyMemory translation fallback endpoint. |
 | `LOG_LEVEL` | Logging level; default `INFO`. |
 
+### PostgreSQL connection
+
+The Stage 1 connection module supports either `DATABASE_URL` or PostgreSQL's standard `PG*` variables. If `DATABASE_URL` is non-empty, it takes precedence. Otherwise `PGDATABASE` and `PGUSER` are required; `PGHOST`, `PGPORT`, and `PGPASSWORD` are optional connection values. Set credentials in the process environment or a local, ignored `.env` file. Do not commit credentials.
+
+The connection layer is standalone: it does not yet save dashboard analyses or external API data. To verify connectivity after configuring the variables, run from the repository root:
+
+```powershell
+python -c "from db.connection import test_connection; test_connection(); print('PostgreSQL connection OK')"
+```
+
+The check performs `SELECT 1`; it does not modify the database. The connection is closed when the check completes.
+
 Example optional `.env` overrides (use your own contact details):
 
 ```dotenv
@@ -212,7 +233,7 @@ OVERPASS_REQUEST_TIMEOUT_S=4
 OVERPASS_TOTAL_BUDGET_S=5
 ```
 
-Keep `.env` local and check repository ignore rules before committing. This repository does not include a dependency manifest or documented secret-management mechanism.
+Keep `.env` local. The root `.gitignore` excludes `.env` files; use a secret manager or protected environment variables for deployment. This repository does not include a dependency manifest or documented secret-management mechanism.
 
 ## Run the application
 
@@ -268,7 +289,7 @@ The repository’s existing test instructions are in [TESTING.md](TESTING.md). W
 python -m pytest -q
 ```
 
-Tests cover hazard calculations, analysis orchestration, geospatial helpers, the India regional map and session markers, resource parsing and estimates, routing, voice/report helpers, UI formatting, and tab routing. External responses are mocked in the tests; the suite is intended to run without network access. At the time of this README update, `python -m pytest -q` passed 56 tests.
+Tests cover hazard calculations, analysis orchestration, geospatial helpers, the India regional map and session markers, PostgreSQL connection behavior, resource parsing and estimates, routing, voice/report helpers, UI formatting, and tab routing. External responses are mocked in the tests; the suite is intended to run without network access. Database connection unit tests use mocked connections and do not require a PostgreSQL server.
 
 ## Troubleshooting
 

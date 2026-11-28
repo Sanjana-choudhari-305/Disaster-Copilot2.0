@@ -1,8 +1,12 @@
 # analysis/seismic.py
 
+import datetime
+import logging
+
 import requests
 import streamlit as st
 
+from db.fetch_logs import persist_api_fetch
 from utils.geo import is_near, haversine_km
 from utils.logger import log_error
 from analysis.weather import hazard_result
@@ -16,10 +20,87 @@ from config.settings import (
     GDACS_EVENT_ICONS,
 )
 
+logger = logging.getLogger(__name__)
+
+
+def _persist_fetch_log_safely(
+    source_name,
+    endpoint_name,
+    requested_at,
+    completed_at,
+    status,
+    http_status_code,
+    records_received,
+    error_message,
+    raw_response,
+):
+    try:
+        persist_api_fetch(
+            source_name=source_name,
+            endpoint_name=endpoint_name,
+            requested_at=requested_at,
+            completed_at=completed_at,
+            status=status,
+            http_status_code=http_status_code,
+            records_received=records_received,
+            error_message=error_message,
+            raw_response=raw_response,
+        )
+    except Exception as exc:
+        logger.error(
+            "Could not persist %s %s fetch log (%s).",
+            source_name,
+            endpoint_name,
+            type(exc).__name__,
+        )
+
+
+def _feature_count(payload):
+    features = payload.get("features") if isinstance(payload, dict) else None
+    return len(features) if isinstance(features, list) else 0
+
 
 @st.cache_data(ttl=300, show_spinner=False)
 def get_earthquakes():
-    data = requests.get(USGS_EARTHQUAKE_URL, timeout=10).json()
+    requested_at = datetime.datetime.now(datetime.timezone.utc)
+    completed_at = requested_at
+    response = None
+    data = None
+    try:
+        response = requests.get(USGS_EARTHQUAKE_URL, timeout=10)
+        data = response.json()
+    except Exception as exc:
+        completed_at = datetime.datetime.now(datetime.timezone.utc)
+        _persist_fetch_log_safely(
+            source_name="USGS",
+            endpoint_name="earthquakes",
+            requested_at=requested_at,
+            completed_at=completed_at,
+            status="FAILED",
+            http_status_code=response.status_code if response is not None else None,
+            records_received=_feature_count(data),
+            error_message=f"Request failed: {type(exc).__name__}",
+            raw_response=data,
+        )
+        raise
+
+    completed_at = datetime.datetime.now(datetime.timezone.utc)
+    status = "SUCCESS" if response.ok else "FAILED"
+    error_message = (
+        None if response.ok
+        else f"HTTP request failed with status {response.status_code}"
+    )
+    _persist_fetch_log_safely(
+        source_name="USGS",
+        endpoint_name="earthquakes",
+        requested_at=requested_at,
+        completed_at=completed_at,
+        status=status,
+        http_status_code=response.status_code,
+        records_received=_feature_count(data),
+        error_message=error_message,
+        raw_response=data,
+    )
     return data["features"]
 
 
@@ -41,13 +122,50 @@ def get_volcano_alerts():
 @st.cache_data(ttl=300, show_spinner=False)
 def get_global_danger_locations():
     """Load active worldwide disaster events from the official GDACS feed."""
-    response = requests.get(
-        GDACS_FEED_URL,
-        headers={"User-Agent": GDACS_USER_AGENT},
-        timeout=8,
+    requested_at = datetime.datetime.now(datetime.timezone.utc)
+    completed_at = requested_at
+    response = None
+    payload = None
+    try:
+        response = requests.get(
+            GDACS_FEED_URL,
+            headers={"User-Agent": GDACS_USER_AGENT},
+            timeout=8,
+        )
+        response.raise_for_status()
+        payload = response.json()
+    except Exception as exc:
+        if response is not None and payload is None:
+            try:
+                payload = response.json()
+            except (requests.RequestException, ValueError):
+                pass
+        completed_at = datetime.datetime.now(datetime.timezone.utc)
+        _persist_fetch_log_safely(
+            source_name="GDACS",
+            endpoint_name="global_danger_feed",
+            requested_at=requested_at,
+            completed_at=completed_at,
+            status="FAILED",
+            http_status_code=response.status_code if response is not None else None,
+            records_received=_feature_count(payload),
+            error_message=f"Request failed: {type(exc).__name__}",
+            raw_response=payload,
+        )
+        raise
+
+    completed_at = datetime.datetime.now(datetime.timezone.utc)
+    _persist_fetch_log_safely(
+        source_name="GDACS",
+        endpoint_name="global_danger_feed",
+        requested_at=requested_at,
+        completed_at=completed_at,
+        status="SUCCESS",
+        http_status_code=response.status_code,
+        records_received=_feature_count(payload),
+        error_message=None,
+        raw_response=payload,
     )
-    response.raise_for_status()
-    payload = response.json()
     features = payload.get("features", []) if isinstance(payload, dict) else []
     events = []
 

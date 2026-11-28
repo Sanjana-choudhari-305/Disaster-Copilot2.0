@@ -393,3 +393,44 @@ Traceback (most recent call last):
 RuntimeError: SpeechRecognition is not installed
 2026-10-30 15:35:37,597 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.
 2026-11-14 10:52:47,446 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.
+2026-11-27 14:48:59,570 WARNING findfont: Failed to find font weight 600 for DejaVu Sans, now using 700.
+2026-11-27 14:49:03,024 ERROR PDF generation failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 911, in render_report_tab
+    pdf_bytes = create_pdf(analysis)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\pdf_report.py", line 478, in create_pdf
+    doc.build(content, onFirstPage=_pdf_footer, onLaterPages=_pdf_footer)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\platypus\doctemplate.py", line 1322, in build
+    BaseDocTemplate.build(self,flowables, canvasmaker=canvasmaker)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\platypus\doctemplate.py", line 1109, in build
+    self._endBuild()
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\platypus\doctemplate.py", line 1044, in _endBuild
+    if getattr(self,'_doSave',1): self.canv.save()
+                                  ^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\pdfgen\canvas.py", line 1302, in save
+    self._doc.SaveToFile(self._filename, self)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\pdfbase\pdfdoc.py", line 208, in SaveToFile
+    f = open(filename, "wb")
+        ^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'report.pdf'
+2026-11-27 15:00:01,438 ERROR PDF generation failed.
+Traceback (most recent call last):
+  File "D:\Disaster-Copilot-2.0\ui\tabs.py", line 911, in render_report_tab
+    pdf_bytes = create_pdf(analysis)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Disaster-Copilot-2.0\outputs\pdf_report.py", line 478, in create_pdf
+    doc.build(content, onFirstPage=_pdf_footer, onLaterPages=_pdf_footer)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\platypus\doctemplate.py", line 1322, in build
+    BaseDocTemplate.build(self,flowables, canvasmaker=canvasmaker)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\platypus\doctemplate.py", line 1109, in build
+    self._endBuild()
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\platypus\doctemplate.py", line 1044, in _endBuild
+    if getattr(self,'_doSave',1): self.canv.save()
+                                  ^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\pdfgen\canvas.py", line 1302, in save
+    self._doc.SaveToFile(self._filename, self)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python311\Lib\site-packages\reportlab\pdfbase\pdfdoc.py", line 208, in SaveToFile
+    f = open(filename, "wb")
+        ^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'report.pdf'

@@ -235,6 +235,9 @@ def test_run_analysis_returns_consistent_result_without_live_requests(monkeypatc
     monkeypatch.setattr(engine, "get_global_climatic_zone", lambda *args: ("Tropical", ["Flood"]))
 
     class Response:
+        status_code = 200
+        ok = True
+
         def json(self):
             return {
                 "current_weather": {"temperature": 29, "windspeed": 12},
@@ -244,6 +247,15 @@ def test_run_analysis_returns_consistent_result_without_live_requests(monkeypatc
             }
 
     monkeypatch.setattr(engine.requests, "get", lambda *args, **kwargs: Response())
+
+    def fail_persistence(**kwargs):
+        raise RuntimeError("database unavailable")
+
+    monkeypatch.setattr(
+        engine,
+        "persist_api_fetch",
+        fail_persistence,
+    )
     monkeypatch.setattr(engine, "fetch_historical_rainfall", lambda *args: None)
     monkeypatch.setattr(engine, "fetch_elevation_profile", lambda *args: None)
     monkeypatch.setattr(engine, "fetch_river_discharge", lambda *args: None)
@@ -273,3 +285,71 @@ def test_run_analysis_returns_consistent_result_without_live_requests(monkeypatc
     assert result["shelters"] == []
     assert result["food_places"] == []
     assert "Mysuru, Karnataka, India" in result["report_text"]
+
+
+def test_open_meteo_forecast_logs_success_and_returns_payload(monkeypatch):
+    payload = {"current_weather": {"temperature": 25}}
+    logged = {}
+
+    class Response:
+        status_code = 200
+        ok = True
+
+        def json(self):
+            return payload
+
+    monkeypatch.setattr(engine.requests, "get", lambda *args, **kwargs: Response())
+    monkeypatch.setattr(engine, "persist_api_fetch", lambda **kwargs: logged.update(kwargs))
+
+    result = engine._fetch_open_meteo_forecast("https://weather.test/forecast")
+
+    assert result == payload
+    assert logged["source_name"] == "Open-Meteo"
+    assert logged["endpoint_name"] == "forecast"
+    assert logged["status"] == "SUCCESS"
+    assert logged["http_status_code"] == 200
+    assert logged["records_received"] == 1
+    assert logged["raw_response"] == payload
+    assert logged["requested_at"] <= logged["completed_at"]
+
+
+def test_open_meteo_forecast_logs_http_failure_and_keeps_json(monkeypatch):
+    payload = {"error": True, "reason": "service unavailable"}
+    logged = {}
+
+    class Response:
+        status_code = 503
+        ok = False
+
+        def json(self):
+            return payload
+
+    monkeypatch.setattr(engine.requests, "get", lambda *args, **kwargs: Response())
+    monkeypatch.setattr(engine, "persist_api_fetch", lambda **kwargs: logged.update(kwargs))
+
+    result = engine._fetch_open_meteo_forecast("https://weather.test/forecast")
+
+    assert result == payload
+    assert logged["status"] == "FAILED"
+    assert logged["http_status_code"] == 503
+    assert logged["error_message"] == "HTTP request failed with status 503"
+    assert logged["raw_response"] == payload
+
+
+def test_open_meteo_forecast_logs_network_failure_and_returns_empty_data(monkeypatch):
+    logged = {}
+
+    def fail_request(*args, **kwargs):
+        raise engine.requests.exceptions.ConnectionError("private request detail")
+
+    monkeypatch.setattr(engine.requests, "get", fail_request)
+    monkeypatch.setattr(engine, "persist_api_fetch", lambda **kwargs: logged.update(kwargs))
+
+    result = engine._fetch_open_meteo_forecast("https://weather.test/forecast")
+
+    assert result == {}
+    assert logged["status"] == "FAILED"
+    assert logged["http_status_code"] is None
+    assert logged["records_received"] == 0
+    assert logged["error_message"] == "Request failed: ConnectionError"
+    assert logged["raw_response"] is None
